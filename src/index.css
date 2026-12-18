@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Dotted futuristic background grid for Hero */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(233, 180, 100, 0.17) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* Circuit pulse animation (roots -> trunk -> branches) */
+@keyframes circuitFlow {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes circuitTraceSlide {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes endpointTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes ecgSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-circuit-pulse {
+  stroke-dasharray: 28 352;
+  animation: circuitFlow 4.2s linear infinite;
+}
+
+.animate-circuit-pulse-slow {
+  stroke-dasharray: 22 358;
+  animation: circuitFlow 6.2s linear infinite;
+}
+
+.animate-circuit-pulse-fast {
+  stroke-dasharray: 34 346;
+  animation: circuitFlow 3.3s linear infinite;
+}
+
+.animate-trace-slide {
+  stroke-dasharray: 42 558;
+  animation: circuitTraceSlide 5.5s linear infinite;
+}
+
+.animate-endpoint-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: endpointTwinkle 3.4s ease-in-out infinite;
+}
+
+.animate-ecg-slide {
+  animation: ecgSlide 18s linear infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

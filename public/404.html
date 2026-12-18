@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PulseNest — Redirecting...</title>
+    <script>
+      // Redirect unknown subpaths on GitHub Pages back to the repository root with hash routing
+      (function () {
+        var segs = window.location.pathname.split('/').filter(Boolean);
+        var repoBase = segs.length > 0 ? '/' + segs[0] + '/' : '/';
+        var hash = window.location.hash || '#/dashboard';
+        window.location.replace(window.location.origin + repoBase + hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
