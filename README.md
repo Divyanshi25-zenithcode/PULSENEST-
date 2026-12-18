@@ -5,6 +5,11 @@
 PulseNest is a privacy-conscious digital healthcare platform that combines wellness tracking, interactive health visualizations, trusted medical resources, and appointment preparation.
 
 ---
+<p align="center">
+  <img src="./pulsenest-hero.jpeg.jpeg" alt="PulseNest Homepage" width="100%">
+</p>
+---
+
 
 ## ✨ Key Features
 
